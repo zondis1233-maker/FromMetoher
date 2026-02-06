@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Ashlynn 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffc0cb, #ff69b4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      animation: pop 0.8s ease;
+      color: #fff;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      font-size: 1.9em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.15em;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .yes {
+      background: #fff;
+      color: #ff1493;
+      font-weight: bold;
+    }
+
+    .yes:hover {
+      transform: scale(1.1);
+    }
+
+    .no {
+      background: rgba(255, 255, 255, 0.35);
+      color: #fff;
+      position: relative;
+    }
+
+    .floating {
+      position: absolute;
+      font-size: 22px;
+      animation: float 6s infinite ease-in-out;
+      opacity: 0.85;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-35px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    iframe {
+      margin-top: 18px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <h1>Ashlynn 💕</h1>
+    <p>Will you be my Valentine? 🌹</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💖</button>
+      <button class="no" id="noBtn">No 😭</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function sayYes() {
+      document.getElementById("card").innerHTML = `
+    <h1>YAYYYY 😭💗</h1>
+    <p>Ashlynn, you’re officially my Valentine 🌸</p>
+    <p>This song is just for you 💫</p>
+
+    <iframe
+      src="https://open.spotify.com/embed/track/3oTuTpF1F3A7rEC6RKsMRz?utm_source=generator&autoplay=1"
+      width="100%" height="80"
+      frameborder="0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+  `;
+      dropConfetti();
+      spawnFloating();
+    }
+
+    function dropConfetti() {
+      for (let i = 0; i < 45; i++) {
+        const c = document.createElement("div");
+        c.innerHTML = "💖";
+        c.style.position = "absolute";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-10px";
+        c.style.fontSize = "20px";
+        c.style.animation = `fall ${Math.random()*3 + 3}s linear`;
+        document.body.appendChild(c);
+        c.addEventListener("animationend", () => c.remove());
+      }
+    }
+
+    function spawnFloating() {
+      const emojis = ["🌸", "🌹", "💗", "💐", "🌷", "❤️"];
+      for (let i = 0; i < 25; i++) {
+        const e = document.createElement("div");
+        e.className = "floating";
+        e.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.top = Math.random() * 100 + "vh";
+        e.style.animationDuration = (Math.random() * 4 + 4) + "s";
+        document.body.appendChild(e);
+      }
+    }
+  </script>
+
+  <style>
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
